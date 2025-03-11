@@ -36,84 +36,85 @@ const AddEntry = () => {
   return (
     <div className="min-h-[calc(100vh-64px-52px-40px)]">
       <div className="flex justify-center px-7 my-10">
-        <div className="bg-base-200 max-w-lg w-full p-10 rounded-2xl shadow-lg hover:shadow-2xl">
-          <h1 className="text-2xl font-semibold text-center mb-6">
-            Add New Entry
-          </h1>
+        <div className="card card-xl bg-base-200 w-full max-w-sm rounded-2xl shadow-xl hover:shadow-2xl">
+          <div className="card-body">
+            <h2 className="card-title block text-center text-lg mb-2">
+              Add New Entry
+            </h2>
+            <form onSubmit={handleSubmit}>
+              <div className="text-sm">
+                <div>
+                  <label htmlFor="date">
+                    Select Date <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    name="date"
+                    id="date"
+                    value={formData.date}
+                    onChange={handleChange}
+                    className="input w-full rounded-lg my-3"
+                  />
+                </div>
 
-          <form onSubmit={handleSubmit}>
-            <div className="mb-4">
-              <label htmlFor="date" className="text-sm">
-                Select Date <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="date"
-                name="date"
-                id="date"
-                value={formData.date}
-                onChange={handleChange}
-                className="input w-full mt-2"
-              />
-            </div>
+                <div>
+                  <label htmlFor="mood">
+                    How Was Your Mood? <span className="text-red-500">*</span>
+                  </label>
+                  <select
+                    name="mood"
+                    id="mood"
+                    value={formData.mood}
+                    onChange={handleChange}
+                    className="input w-full rounded-lg my-3"
+                  >
+                    <option value="🙂">🙂 Happy</option>
+                    <option value="😔">😔 Sad</option>
+                    <option value="😡">😡 Angry</option>
+                  </select>
+                </div>
 
-            <div className="mb-4">
-              <label htmlFor="mood" className="text-sm">
-                How Was Your Mood? <span className="text-red-500">*</span>
-              </label>
-              <select
-                name="mood"
-                id="mood"
-                value={formData.mood}
-                onChange={handleChange}
-                className="select w-full mt-2"
-              >
-                <option value="🙂">🙂 Happy</option>
-                <option value="😔">😔 Sad</option>
-                <option value="😡">😡 Angry</option>
-              </select>
-            </div>
+                <div>
+                  <label htmlFor="title">
+                    Entry Title <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="title"
+                    id="title"
+                    value={formData.title}
+                    onChange={handleChange}
+                    className="input w-full rounded-lg my-3"
+                    required
+                    placeholder="Give your entry a title"
+                  />
+                </div>
 
-            <div className="mb-4">
-              <label htmlFor="title" className="text-sm">
-                Entry Title <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                name="title"
-                id="title"
-                value={formData.title}
-                onChange={handleChange}
-                className="input w-full mt-2"
-                required
-                placeholder="Give your entry a title"
-              />
-            </div>
+                <div>
+                  <label htmlFor="content">
+                    Describe Your Day <span className="text-red-500">*</span>
+                  </label>
+                  <textarea
+                    name="content"
+                    id="content"
+                    value={formData.content}
+                    onChange={handleChange}
+                    className="textarea w-full rounded-lg my-3 h-50"
+                    required
+                    placeholder="Write about your day, thoughts, or experiences"
+                  />
+                </div>
 
-            <div className="mb-6">
-              <label htmlFor="content" className="text-sm">
-                Describe Your Day <span className="text-red-500">*</span>
-              </label>
-              <textarea
-                name="content"
-                id="content"
-                value={formData.content}
-                onChange={handleChange}
-                className="textarea w-full h-50 mt-2"
-                required
-                placeholder="Write about your day, thoughts, or experiences"
-              />
-            </div>
-
-            <div className="flex justify-center">
-              <button
-                type="submit"
-                className="btn btn-primary w-full sm:w-auto"
-                disabled={isLoading}
-              >
-                {isLoading ? "Saving..." : "Save Entry"}
-              </button>
-            </div>
-          </form>
+                <button
+                  type="submit"
+                  className="btn btn-primary w-full rounded-lg my-3"
+                  disabled={isLoading}
+                >
+                  {isLoading ? "Saving..." : "Save Entry"}
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </div>
